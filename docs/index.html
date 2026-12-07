@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRS-80 and Genie IIIs Projects</title>
-<meta name="claude:search" content="An overview page for eleven GitHub repositories about the TRS-80 Model I and the TCS Genie IIIs: disk and source archives, a hard-disk-capable sdltrs emulator, a macOS launcher, disk-image extraction tools and Z80 development tools. It opens with a drawn CRT monitor showing a CP/M directory listing of the projects, followed by a map of how the pieces fit together and a short entry for each repository with screenshots, licences and dates.">
+<meta name="claude:search" content="An overview page for twelve GitHub repositories about the TRS-80 Model I and the TCS Genie IIIs: disk and source archives, a hard-disk-capable sdltrs emulator, a macOS launcher, disk-image extraction tools and Z80 development tools. It opens with a drawn CRT monitor showing a CP/M directory listing of the projects, followed by a map of how the pieces fit together and a short entry for each repository with screenshots, licences and dates.">
 <meta name="description" content="TRS-80 Model I and TCS Genie IIIs: disk and source archives, the sdltrs-MultiHDC emulator, a macOS launcher, disk-image tools and Z80 development tools, on one page.">
 <meta name="author" content="Egbert H. Schroeer">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -109,7 +109,8 @@ img{max-width:100%;height:auto;display:block}
     <li><a href="#alien">ALIEN <i>foreign disk formats, on the Z80</i></a></li>
     <li><a href="#multihdc">MULTIHDC <i>emulator with three HD controllers</i></a></li>
     <li><a href="#launcher">LAUNCHER <i>macOS front-end for sdltrs</i></a></li>
-    <li><a href="#hitechc">HITECHC <i>HI-TECH C on the Genie IIIs</i></a></li>
+    <li><a href="#htc">HTC309 <i>HI-TECH C compiler for CP/M</i></a></li>
+    <li><a href="#hitechc">HITECHC <i>setting up HI-TECH C on the Genie IIIs</i></a></li>
     <li><a href="#z80tmpl">Z80TMPL <i>VS Code and Pasmo template</i></a></li>
    </ul>
    <p>C&gt;<span class="cur" aria-hidden="true"></span></p>
@@ -143,7 +144,7 @@ img{max-width:100%;height:auto;display:block}
    <div class="st"><h3>Preserve</h3><p>Disk images, ROMs, source code and period articles, with the history written down beside the bits.</p><div class="chips"><a href="#trs80m1">TRS80M1</a><a href="#genie3s">Holte CP/M</a><a href="#gdos24">G-DOS 2.4</a><a href="#calvados">CalvaDOS</a></div></div>
    <div class="st"><h3>Read</h3><p>Get files off <code>.dmk</code>, <code>.dsk</code> and <code>.hdv</code> images on a modern computer, or read foreign formats on the Z80 itself.</p><div class="chips"><a href="#trsextract">trsextract</a><a href="#cpmextract">cpmextract</a><a href="#alien">ALIEN.COM</a></div></div>
    <div class="st"><h3>Run</h3><p>Boot the old systems again, from floppy or from an emulated hard disk.</p><div class="chips"><a href="#multihdc">sdltrs-MultiHDC</a><a href="#launcher">TRS-80 Launcher</a></div></div>
-   <div class="st"><h3>Build</h3><p>Write new Z80 software in C or assembler and debug it from VS Code.</p><div class="chips"><a href="#hitechc">HI-TECH C</a><a href="#z80tmpl">Z80 template</a><a href="#multihdc">zbx-dap</a></div></div>
+   <div class="st"><h3>Build</h3><p>Write new Z80 software in C or assembler and debug it from VS Code.</p><div class="chips"><a href="#htc">HI-TECH C</a><a href="#hitechc">C setup guide</a><a href="#z80tmpl">Z80 template</a><a href="#multihdc">zbx-dap</a></div></div>
   </div>
   <p class="loop"><b>And back again:</b> trsextract and cpmextract also write files into copies of disk images, so new programs can be booted in the emulator or moved to real hardware.</p>
  </div>
@@ -355,11 +356,26 @@ figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
   <h2>Build</h2>
   <p class="lead">What it takes to write new software for the machines today.</p>
 
+  <article class="repo" id="htc">
+   <div class="txt">
+    <h3>HI-TECH-Z80-C <small>the C compiler</small></h3>
+    <p class="what">Where to get the compiler: a fork of Tony Nicholson's repository of consolidated updates to HI-TECH C 3.09, the freeware C compiler for Z80 CP/M.</p>
+    <dl class="meta"><div><dt>Language</dt><dd>C, Z80 assembler</dd></div><div><dt>Licence</dt><dd>HI-TECH freeware terms</dd></div><div><dt>Upstream</dt><dd><a href="https://github.com/agn453/HI-TECH-Z80-C">agn453/HI-TECH-Z80-C</a></dd></div></dl>
+    <a class="gh" href="https://github.com/Egbert-Azure/HI-TECH-Z80-C">Open HI-TECH-Z80-C on GitHub →</a>
+   </div>
+   <ul class="side">
+     <li><code>htc-bin.lbr</code> is the complete binary distribution in one library file: copy it to the Genie IIIs, unpack it, and the setup guide below takes it from there.</li>
+     <li>Fixes and updates arrive as numbered releases (V3.09-22 as of December 2026), with updated library sources for <code>cpm</code>, <code>gen</code>, <code>float</code> and <code>stdio</code> and the manual as plain text.</li>
+     <li>Runs natively under CP/M or in emulation with RunZ80, SIMH or ZXCC; a Z280 build is included.</li>
+     <li>Free for any use, as is; the copyright stays with HI-TECH Software.</li>
+    </ul>
+  </article>
+
   <article class="repo" id="hitechc">
    <div class="txt">
     <h3>Install-HITECH-C-COMPILER <small>guide</small></h3>
-    <p class="what">Step-by-step instructions for running the updated HI-TECH C 3.09 compiler on a Genie IIIs or in sdltrs, and for cross-compiling from Windows.</p>
-    <dl class="meta"><div><dt>Language</dt><dd>C, documentation</dd></div><div><dt>Licence</dt><dd>MIT; Holte's library keeps its own terms</dd></div><div><dt>Latest commit</dt><dd>26 Mar 2023</dd></div></dl>
+    <p class="what">Step-by-step instructions for running the updated HI-TECH C 3.09 compiler from <a href="#htc">HI-TECH-Z80-C</a> on a Genie IIIs or in sdltrs, and for cross-compiling from Windows.</p>
+    <dl class="meta"><div><dt>Language</dt><dd>C, documentation</dd></div><div><dt>Licence</dt><dd>MIT; Holte's library keeps its own terms</dd></div><div><dt>Latest commit</dt><dd>7 Dec 2026</dd></div></dl>
     <a class="gh" href="https://github.com/Egbert-Azure/Install-HITECH-C-COMPILER">Open the HI-TECH C guide on GitHub →</a>
    </div>
    <ul class="side">
@@ -406,13 +422,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <li><b>Volker Dose, Peter Petersen, Helmut Bernhardt</b>The CP/M hard-disk drivers of 1987 to 1993; Bernhardt also built the 256K banker.</li>
    <li><b>Klaus Kämpf, Marcus von Cube, Uwe Böker</b>Authors of G-DOS 2.4 and of the Genie IIIs boot ROM; Andreas Magnus extended CalvaDOS around 1990.</li>
    <li><b>Tim Mann and Mark Grebe</b>xtrs and SDLTRS, the emulators sdltrs grew from.</li>
-   <li><b>Rolf Best, HI-TECH Software, John Elliott, Mark Ogden</b>The HRG-1B card, the HI-TECH C compiler, zxcc and its Windows build.</li>
+   <li><b>Rolf Best, HI-TECH Software, Tony Nicholson, John Elliott, Mark Ogden</b>The HRG-1B card, the HI-TECH C compiler and its updates, zxcc and its Windows build.</li>
   </ul>
  </div>
 </section>
 
 <footer class="band" style="padding-block:24px">
- <div class="wrap"><span>© 2026 Egbert H. Schroeer. Summary compiled from the README files of the eleven repositories, December 2026.</span><a href="https://github.com/Egbert-Azure">All repositories on GitHub →</a></div>
+ <div class="wrap"><span>© 2026 Egbert H. Schroeer. Summary compiled from the README files of the twelve repositories, December 2026.</span><a href="https://github.com/Egbert-Azure">All repositories on GitHub →</a></div>
 </footer>
 
 </body>
