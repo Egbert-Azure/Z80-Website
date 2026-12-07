@@ -101,9 +101,9 @@ img{max-width:100%;height:auto;display:block}
    <p>C&gt;DIR</p>
    <ul class="dir">
     <li><a href="#trs80m1">TRS80M1 <i>Model I disks, software, hardware</i></a></li>
-    <li><a href="#genie3s">HOLTECPM <i>Genie IIIs: Holte CP/M 3.0 sources</i></a></li>
-    <li><a href="#gdos24">GDOS24 <i>Genie IIIs: G-DOS 2.4 and its hard disk</i></a></li>
-    <li><a href="#calvados">CALVADOS <i>Genie IIIs: CalvaDOS reconstruction</i></a></li>
+    <li><a href="#genie3s">HOLTECPM <i>Genie IIIs OS: Holte CP/M 3.0</i></a></li>
+    <li><a href="#gdos24">GDOS24 <i>Genie IIIs OS: G-DOS 2.4</i></a></li>
+    <li><a href="#calvados">CALVADOS <i>Genie IIIs OS: CalvaDOS</i></a></li>
     <li><a href="#trsextract">TRSXTRCT <i>NEWDOS/80 and G-DOS disk reader</i></a></li>
     <li><a href="#cpmextract">CPMXTRCT <i>Holte CP/M disk reader</i></a></li>
     <li><a href="#alien">ALIEN <i>foreign disk formats, on the Z80</i></a></li>
@@ -170,6 +170,12 @@ figure{margin:0}
 .grp h3{font-weight:800;font-size:26px}
 .grp p{margin:0;color:var(--mute);max-width:70ch}
 .grp+.repo{border-top:0}
+.oses{grid-column:1/-1;list-style:none;margin:14px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.oses a{display:block;height:100%;padding:12px 14px 14px;background:var(--soft);border-top:3px solid var(--red);border-radius:0 0 8px 8px;text-decoration:none}
+.oses a:hover{background:var(--case)}
+.oses b{display:block;font:800 19px/1.2 Archivo,"IBM Plex Sans",sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.oses span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+@media(max-width:760px){.oses{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grp{grid-template-columns:minmax(0,1fr)}}
 figure img{border-radius:8px;border:1px solid var(--line);background:#000}
 figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
@@ -198,11 +204,16 @@ figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
    <figure><img src="img/trs80m1-hdos.jpg" width="805" height="573" alt="Boot screen of H-DOS 2.3c in the emulator"><figcaption>H-DOS 2.3c booting, from the G-DOS editions documented in the repository.</figcaption></figure>
   </article>
 
-  <div class="grp" id="genie"><h3>TCS Genie IIIs</h3><p>A Z80, TRS-80-compatible machine that TCS designed from June 1983 and built in Germany, with Siemens producing the electronics. About 200 were sold before TCS went bankrupt in August 1985; it is not the earlier EACA Genie III. Three repositories cover it and work as one project: the CP/M material, G-DOS 2.4 and its hard disk, and the CalvaDOS reconstruction.</p></div>
+  <div class="grp" id="genie"><h3>TCS Genie IIIs</h3><p>A Z80, TRS-80-compatible machine that TCS designed from June 1983 and built in Germany, with Siemens producing the electronics. About 200 were sold before TCS went bankrupt in August 1985; it is not the earlier EACA Genie III. It ran several operating systems, and each has its own repository; the CP/M repository also holds the machine's hardware documentation and history.</p>
+   <ul class="oses">
+    <li><a href="#genie3s"><b>Holte CP/M 3.0</b><span>Thomas Holte, 1985. Hard disk on the OMTI 5527 through the Club 80 drivers of 1987–1993; boots from it with Sopp's EPROM.</span></a></li>
+    <li><a href="#gdos24"><b>G-DOS 2.4</b><span>TCS, 1984, by Marcus von Cube and Klaus Kämpf. The stock system, with built-in support for the Xebec S1410 as drives 5 and 6.</span></a></li>
+    <li><a href="#calvados"><b>CalvaDOS</b><span>Arnulf Sopp, 1986. G-DOS changed to boot from an OMTI hard disk; the original is lost, and the reconstruction boots.</span></a></li>
+   </ul></div>
   <article class="repo" id="genie3s">
    <div class="txt">
     <h4>TCS-Trommeschlaeger-Genie-IIIs <small>Holte CP/M 3.0 source archive</small></h4>
-    <p class="what">The source code of Thomas Holte's CP/M 3.0 for the TCS Trommeschläger Genie IIIs, with the full history of its hard-disk drivers.</p>
+    <p class="what">The CP/M side of the Genie IIIs: the source code of Thomas Holte's CP/M 3.0 with the full history of its hard-disk drivers, plus the machine's hardware documentation and the history of TCS.</p>
     <dl class="meta"><div><dt>Content</dt><dd>Z80 assembler, C, docs</dd></div><div><dt>Licence</dt><dd>Per section (see LICENSE)</dd></div><div><dt>Latest commit</dt><dd>3 Sep 2026</dd></div></dl>
     <a class="gh" href="https://github.com/Egbert-Azure/TCS-Trommeschlaeger-Genie-IIIs">Open the Genie IIIs archive on GitHub →</a>
    </div>
