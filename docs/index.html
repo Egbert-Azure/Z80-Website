@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRS-80 and Genie IIIs Projects</title>
-<meta name="claude:search" content="An overview page for ten GitHub repositories about the TRS-80 Model I and the TCS Genie IIIs: disk and source archives, a hard-disk-capable sdltrs emulator, a macOS launcher, disk-image extraction tools and Z80 development tools. It opens with a drawn CRT monitor showing a CP/M directory listing of the projects, followed by a map of how the pieces fit together and a short entry for each repository with screenshots, licences and dates.">
+<meta name="claude:search" content="An overview page for eleven GitHub repositories about the TRS-80 Model I and the TCS Genie IIIs: disk and source archives, a hard-disk-capable sdltrs emulator, a macOS launcher, disk-image extraction tools and Z80 development tools. It opens with a drawn CRT monitor showing a CP/M directory listing of the projects, followed by a map of how the pieces fit together and a short entry for each repository with screenshots, licences and dates.">
 <meta name="description" content="TRS-80 Model I and TCS Genie IIIs: disk and source archives, the sdltrs-MultiHDC emulator, a macOS launcher, disk-image tools and Z80 development tools, on one page.">
 <meta name="author" content="Egbert H. Schroeer">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -101,8 +101,9 @@ img{max-width:100%;height:auto;display:block}
    <p>C&gt;DIR</p>
    <ul class="dir">
     <li><a href="#trs80m1">TRS80M1 <i>Model I disks, software, hardware</i></a></li>
-    <li><a href="#genie3s">HOLTECPM <i>Genie IIIs CP/M 3.0 source archive</i></a></li>
-    <li><a href="#calvados">CALVADOS <i>GDOS hard-disk reconstruction</i></a></li>
+    <li><a href="#genie3s">HOLTECPM <i>Genie IIIs: Holte CP/M 3.0 sources</i></a></li>
+    <li><a href="#gdos24">GDOS24 <i>Genie IIIs: G-DOS 2.4 and its hard disk</i></a></li>
+    <li><a href="#calvados">CALVADOS <i>Genie IIIs: CalvaDOS reconstruction</i></a></li>
     <li><a href="#trsextract">TRSXTRCT <i>NEWDOS/80 and G-DOS disk reader</i></a></li>
     <li><a href="#cpmextract">CPMXTRCT <i>Holte CP/M disk reader</i></a></li>
     <li><a href="#alien">ALIEN <i>foreign disk formats, on the Z80</i></a></li>
@@ -139,7 +140,7 @@ img{max-width:100%;height:auto;display:block}
   <h2>How the pieces fit together</h2>
   <p class="intro">The repositories form one loop: preserved disk images feed the readers and the emulator, and the development tools produce new programs that go back onto those images.</p>
   <div class="stations">
-   <div class="st"><h3>Preserve</h3><p>Disk images, ROMs, source code and period articles, with the history written down beside the bits.</p><div class="chips"><a href="#trs80m1">TRS80M1</a><a href="#genie3s">Genie IIIs</a><a href="#calvados">CalvaDOS</a></div></div>
+   <div class="st"><h3>Preserve</h3><p>Disk images, ROMs, source code and period articles, with the history written down beside the bits.</p><div class="chips"><a href="#trs80m1">TRS80M1</a><a href="#genie3s">Holte CP/M</a><a href="#gdos24">G-DOS 2.4</a><a href="#calvados">CalvaDOS</a></div></div>
    <div class="st"><h3>Read</h3><p>Get files off <code>.dmk</code>, <code>.dsk</code> and <code>.hdv</code> images on a modern computer, or read foreign formats on the Z80 itself.</p><div class="chips"><a href="#trsextract">trsextract</a><a href="#cpmextract">cpmextract</a><a href="#alien">ALIEN.COM</a></div></div>
    <div class="st"><h3>Run</h3><p>Boot the old systems again, from floppy or from an emulated hard disk.</p><div class="chips"><a href="#multihdc">sdltrs-MultiHDC</a><a href="#launcher">TRS-80 Launcher</a></div></div>
    <div class="st"><h3>Build</h3><p>Write new Z80 software in C or assembler and debug it from VS Code.</p><div class="chips"><a href="#hitechc">HI-TECH C</a><a href="#z80tmpl">Z80 template</a><a href="#multihdc">zbx-dap</a></div></div>
@@ -153,8 +154,8 @@ img{max-width:100%;height:auto;display:block}
 .sec .lead{color:var(--mute);margin:8px 0 0;max-width:66ch}
 .repo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);padding-block:clamp(26px,3.5vw,40px);border-bottom:1px solid var(--line);align-items:start}
 .repo:last-child{border-bottom:0}
-.repo h3{font-size:22px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.repo h3 small{font:500 14px "IBM Plex Sans",sans-serif;letter-spacing:0;color:var(--mute)}
+.repo h3,.repo h4{margin:0;font-family:Archivo,"IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;font-size:22px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.repo h3 small,.repo h4 small{font:500 14px "IBM Plex Sans",sans-serif;letter-spacing:0;color:var(--mute)}
 .what{font-size:17px;margin:10px 0 0}
 .repo ul{margin:14px 0 0;padding-left:1.1em}
 .repo ul.side{margin-top:0}
@@ -165,6 +166,11 @@ img{max-width:100%;height:auto;display:block}
 .meta dd{margin:0;font-weight:500}
 .gh{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;font-size:15px}
 figure{margin:0}
+.grp{margin-top:clamp(28px,4vw,44px);padding-top:14px;border-top:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px clamp(20px,3.5vw,48px);align-items:baseline}
+.grp h3{font-weight:800;font-size:26px}
+.grp p{margin:0;color:var(--mute);max-width:70ch}
+.grp+.repo{border-top:0}
+@media(max-width:760px){.grp{grid-template-columns:minmax(0,1fr)}}
 figure img{border-radius:8px;border:1px solid var(--line);background:#000}
 figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
 @media(max-width:760px){.repo{grid-template-columns:minmax(0,1fr)}.repo ul.side{margin-top:-6px}}
@@ -175,9 +181,10 @@ figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
   <h2>Preserve</h2>
   <p class="lead">Archives of the two machines' software, each documented so that what is known is kept apart from what is guessed.</p>
 
+  <div class="grp" id="model1"><h3>TRS-80 Model I</h3><p>One repository: the disks, software and hardware of one Model I, with the HRG-1B graphics card.</p></div>
   <article class="repo" id="trs80m1">
    <div class="txt">
-    <h3>TRS80M1 <small>TRS-80 Model I with HRG-1B graphics</small></h3>
+    <h4>TRS80M1 <small>TRS-80 Model I with HRG-1B graphics</small></h4>
     <p class="what">Disk images, software and hardware notes for a TRS-80 Model I fitted with the RB Electronic (Rolf Best) HRG-1B high-resolution graphics card.</p>
     <ul>
      <li>The machine as it ran: Expansion Interface, double-density floppy controller, Helmut Bernhardt's 256K banker, a 5.3 MHz speed-up and four drives, under heavily modified NEWDOS/80 v2.0 and G-DOS.</li>
@@ -191,11 +198,11 @@ figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
    <figure><img src="img/trs80m1-hdos.jpg" width="805" height="573" alt="Boot screen of H-DOS 2.3c in the emulator"><figcaption>H-DOS 2.3c booting, from the G-DOS editions documented in the repository.</figcaption></figure>
   </article>
 
+  <div class="grp" id="genie"><h3>TCS Genie IIIs</h3><p>A Z80, TRS-80-compatible machine that TCS designed from June 1983 and built in Germany, with Siemens producing the electronics. About 200 were sold before TCS went bankrupt in August 1985; it is not the earlier EACA Genie III. Three repositories cover it and work as one project: the CP/M material, G-DOS 2.4 and its hard disk, and the CalvaDOS reconstruction.</p></div>
   <article class="repo" id="genie3s">
    <div class="txt">
-    <h3>TCS-Trommeschlaeger-Genie-IIIs <small>Holte CP/M 3.0 source archive</small></h3>
+    <h4>TCS-Trommeschlaeger-Genie-IIIs <small>Holte CP/M 3.0 source archive</small></h4>
     <p class="what">The source code of Thomas Holte's CP/M 3.0 for the TCS Trommeschläger Genie IIIs, with the full history of its hard-disk drivers.</p>
-    <p class="what" style="font-size:16px;color:var(--mute)">The Genie IIIs was a Z80, TRS-80-compatible machine that TCS designed from June 1983 and built in Germany, with Siemens producing the electronics. About 200 were sold before TCS went bankrupt in August 1985. It is not the earlier EACA Genie III.</p>
     <dl class="meta"><div><dt>Content</dt><dd>Z80 assembler, C, docs</dd></div><div><dt>Licence</dt><dd>Per section (see LICENSE)</dd></div><div><dt>Latest commit</dt><dd>3 Sep 2026</dd></div></dl>
     <a class="gh" href="https://github.com/Egbert-Azure/TCS-Trommeschlaeger-Genie-IIIs">Open the Genie IIIs archive on GitHub →</a>
    </div>
@@ -207,9 +214,24 @@ figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ul>
   </article>
 
+  <article class="repo" id="gdos24">
+   <div class="txt">
+    <h4>TCS-Trommeschlaeger-Genie-IIIs-GDos-2.4 <small>G-DOS 2.4 and its hard disk</small></h4>
+    <p class="what">G-DOS 2.4, the Genie's own disk operating system, written in 1984 for TCS by Marcus von Cube and Klaus Kämpf, with reverse-engineering notes on how it drives the Genie IIIs' built-in hard disk.</p>
+    <dl class="meta"><div><dt>Content</dt><dd>Disk images, ROMs, notes</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div><div><dt>Latest commit</dt><dd>27 Aug 2026</dd></div></dl>
+    <a class="gh" href="https://github.com/Egbert-Azure/TCS-Trommeschlaeger-Genie-IIIs-GDos-2.4">Open G-DOS 2.4 on GitHub →</a>
+   </div>
+   <ul class="side">
+     <li>Only the Genie IIIs build shipped with hard-disk support: one 10 MB disk on a Xebec S1410 SASI controller, addressed as drives 5 and 6 (612 cylinders, 2 heads, 17 sectors).</li>
+     <li>Notes on the resident driver's onboard SASI adapter at ports 00–02h, the <code>HDFORMAT</code> and <code>GENDIR</code> tools and the drive-table bookkeeping, checked against the G-DOS manual and Hartmut Grosser's <em>Das DOS-Buch</em>.</li>
+     <li>Status: in the Xebec emulation of sdltrs-MultiHDC, stock G-DOS 2.4 formats the hard disk, uses drives 5 and 6, and keeps its files across reboots.</li>
+     <li>Holds the stock 4 KB boot ROM, Arnulf Sopp's 8 KB OMTI EPROM with an annotated disassembly, and G-DOS system disks. A dated corrections section records claims that were later withdrawn, and why.</li>
+    </ul>
+  </article>
+
   <article class="repo" id="calvados">
    <div class="txt">
-    <h3>TCS-Trommeschlaeger-Genie-IIIs-CalvaDOS <small>reconstruction, boots</small></h3>
+    <h4>TCS-Trommeschlaeger-Genie-IIIs-CalvaDOS <small>reconstruction, boots</small></h4>
     <p class="what">A reconstruction of CalvaDOS, the Club 80 modification of GDOS 2.4 that let the Genie IIIs boot from an OMTI hard disk. No copy of the original 1986 software has survived; this rebuilds it from what did.</p>
     <dl class="meta"><div><dt>Content</dt><dd>Z80 assembler, disk images</dd></div><div><dt>Licence</dt><dd>BSD-2 code, CC BY-SA docs</dd></div><div><dt>Latest commit</dt><dd>3 Sep 2026</dd></div></dl>
     <a class="gh" href="https://github.com/Egbert-Azure/TCS-Trommeschlaeger-Genie-IIIs-CalvaDOS">Open CalvaDOS on GitHub →</a>
@@ -371,7 +393,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <li><b>Jens Günther</b>SDL2TRS, the restoration of Holte's original release, and many ALIEN.COM formats.</li>
    <li><b>Fritz Chwolka</b>Found Holte in 1990 and recovered Volker Dose's work disk with a Catweasel controller.</li>
    <li><b>Volker Dose, Peter Petersen, Helmut Bernhardt</b>The CP/M hard-disk drivers of 1987 to 1993; Bernhardt also built the 256K banker.</li>
-   <li><b>Klaus Kämpf and Marcus von Cube</b>Authors of GDOS 2.4; Andreas Magnus extended CalvaDOS around 1990.</li>
+   <li><b>Klaus Kämpf, Marcus von Cube, Uwe Böker</b>Authors of G-DOS 2.4 and of the Genie IIIs boot ROM; Andreas Magnus extended CalvaDOS around 1990.</li>
    <li><b>Tim Mann and Mark Grebe</b>xtrs and SDLTRS, the emulators sdltrs grew from.</li>
    <li><b>Rolf Best, HI-TECH Software, John Elliott, Mark Ogden</b>The HRG-1B card, the HI-TECH C compiler, zxcc and its Windows build.</li>
   </ul>
@@ -379,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <footer class="band" style="padding-block:24px">
- <div class="wrap"><span>© 2026 Egbert H. Schroeer. Summary compiled from the README files of the ten repositories, December 2026.</span><a href="https://github.com/Egbert-Azure">All repositories on GitHub →</a></div>
+ <div class="wrap"><span>© 2026 Egbert H. Schroeer. Summary compiled from the README files of the eleven repositories, December 2026.</span><a href="https://github.com/Egbert-Azure">All repositories on GitHub →</a></div>
 </footer>
 
 </body>
